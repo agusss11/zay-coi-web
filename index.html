@@ -7,11 +7,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="estilo.css">
 </head>
-  <script src="script.js"></script>
-  <button type="button" id="btn-modo-nocturno" class="btn-modo-nocturno" aria-pressed="false">
-  <i class="fa-solid fa-moon" aria-hidden="true"></i>
-  <span class="texto-modo">Modo nocturno</span>
-</button>
 <body>
   <header class="encabezado">
     <div class="marca">
@@ -21,11 +16,11 @@
 
     <div class="acciones-header">
       <nav class="nav-principal" aria-label="Navegación principal">
-        <a href="contactos.html">Contactos</a>
+        <a href="contacto.html">Contactos</a>
       </nav>
-      <button type="button" id="toggle-tema" class="btn-tema" aria-pressed="false" aria-label="Activar modo oscuro">
+      <button type="button" id="btn-modo-nocturno" class="btn-modo-nocturno" aria-pressed="false" aria-label="Activar modo nocturno">
         <i class="fa-solid fa-moon" aria-hidden="true"></i>
-        <span>Modo oscuro</span>
+        <span class="texto-modo">Modo nocturno</span>
       </button>
     </div>
   </header>
@@ -85,10 +80,10 @@
 
   <nav class="navegador-recetas animar-entrada" aria-label="Otras recetas">
     <h2>Otras recetas que te pueden gustar</h2>
-    <a href="https://www.paulinacocina.net" target="_blank" rel="noopener noreferrer">Paulina Cocina</a>
-    <a href="https://www.recetasgratis.net" target="_blank" rel="noopener noreferrer">Recetas Gratis</a>
-    <a href="https://www.cocinafacil.com.mx" target="_blank" rel="noopener noreferrer">Cocina Fácil</a>
-    <a href="https://www.directoalpaladar.com" target="_blank" rel="noopener noreferrer">Directo al Paladar</a>
+    <a href="https://www.paulinacocina.net/" target="_blank" rel="noopener noreferrer">Paulina Cocina</a>
+    <a href="https://www.recetasgratis.net/" target="_blank" rel="noopener noreferrer">Recetas Gratis</a>
+    <a href="https://www.cocinafacil.com.mx/" target="_blank" rel="noopener noreferrer">Cocina Fácil</a>
+    <a href="https://www.directoalpaladar.com/" target="_blank" rel="noopener noreferrer">Directo al Paladar</a>
   </nav>
 
   <footer class="social-footer">
@@ -100,30 +95,6 @@
     </a>
   </footer>
 
-  <script>
-    const botonTema = document.getElementById("toggle-tema");
-    const textoBoton = botonTema.querySelector("span");
-    const iconoBoton = botonTema.querySelector("i");
-
-    function aplicarModoOscuro(activar) {
-      document.body.classList.toggle("modo-oscuro", activar);
-      botonTema.setAttribute("aria-pressed", String(activar));
-      textoBoton.textContent = activar ? "Modo claro" : "Modo oscuro";
-      iconoBoton.className = activar ? "fa-solid fa-sun" : "fa-solid fa-moon";
-      localStorage.setItem("modoOscuro", activar ? "1" : "0");
-    }
-
-    const guardado = localStorage.getItem("modoOscuro");
-    const prefiereOscuro = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-    if (guardado === "1" || (guardado === null && prefiereOscuro)) {
-      aplicarModoOscuro(true);
-    }
-
-    botonTema.addEventListener("click", () => {
-      const estaActivo = document.body.classList.contains("modo-oscuro");
-      aplicarModoOscuro(!estaActivo);
-    });
-  </script>
+  <script src="java.js"></script>
 </body>
 </html>
