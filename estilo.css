@@ -8,33 +8,15 @@
     --texto-recetas: #5c3020;
     --borde-suave: rgba(0, 0, 0, 0.08);
     --sombra-tarjeta: 0 4px 14px rgba(0, 0, 0, 0.06);
+    --sombra-hover: 0 12px 26px rgba(0, 0, 0, 0.12);
     --color-rosa: #c2185b;
     --color-azul: #1565c0;
     --color-violeta: #6a1b9a;
     --color-rojo: #b71c1c;
     --acento-hover: #8e44ad;
 }
-.btn-modo-nocturno {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background-color: rgba(0, 0, 0, 0.18);
-    color: var(--texto-header, #ffffff);
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.25s ease;
-}
 
-.btn-modo-nocturno:hover {
-    transform: translateY(-2px);
-    background-color: rgba(0, 0, 0, 0.3);
-}
-body.modo-oscuro {
+body.modo-nocturno {
     --bg-pagina: #121417;
     --bg-tarjeta: #1c2026;
     --bg-header: #25202b;
@@ -44,6 +26,7 @@ body.modo-oscuro {
     --texto-recetas: #f2d5c4;
     --borde-suave: rgba(255, 255, 255, 0.12);
     --sombra-tarjeta: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --sombra-hover: 0 14px 28px rgba(0, 0, 0, 0.5);
     --color-rosa: #f48fb1;
     --color-azul: #90caf9;
     --color-violeta: #ce93d8;
@@ -65,11 +48,11 @@ body {
     transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* ANIMACIÓN DE ENTRADA */
+/* ANIMACIONES */
 @keyframes aparecerSuave {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(14px);
     }
     to {
         opacity: 1;
@@ -77,8 +60,17 @@ body {
     }
 }
 
+@keyframes flotarSuave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
 .animar-entrada {
-    animation: aparecerSuave 0.5s ease both;
+    animation: aparecerSuave 0.55s ease both;
 }
 
 /* ENCABEZADO */
@@ -91,7 +83,7 @@ body {
     padding: 12px 20px;
     background-color: var(--bg-header);
     border-bottom: 1px solid var(--borde-suave);
-    transition: background-color 0.35s ease;
+    transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .marca {
@@ -107,18 +99,25 @@ body {
     object-fit: cover;
     border-radius: 50%;
     border: 2px solid rgba(255, 255, 255, 0.75);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .logo:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    transform: scale(1.12) rotate(-6deg);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
+    border-color: #ffffff;
 }
 
 .encabezado h1 {
     color: var(--texto-header);
     font-size: 21px;
     font-weight: 700;
+    transition: transform 0.25s ease, letter-spacing 0.25s ease, color 0.35s ease;
+}
+
+.encabezado h1:hover {
+    transform: translateX(3px);
+    letter-spacing: 0.3px;
 }
 
 .acciones-header {
@@ -128,7 +127,7 @@ body {
 }
 
 .nav-principal a,
-.btn-tema {
+.btn-modo-nocturno {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -143,17 +142,23 @@ body {
     background-color: rgba(255, 255, 255, 0.16);
     cursor: pointer;
     white-space: nowrap;
-    transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.22s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .nav-principal a:hover,
-.btn-tema:hover {
+.btn-modo-nocturno:hover {
     transform: translateY(-2px);
     background-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.nav-principal a:active,
+.btn-modo-nocturno:active {
+    transform: translateY(0) scale(0.97);
 }
 
 .nav-principal a:focus-visible,
-.btn-tema:focus-visible,
+.btn-modo-nocturno:focus-visible,
 .navegador-recetas a:focus-visible,
 .social-footer a:focus-visible {
     outline: 3px solid var(--color-azul);
@@ -182,43 +187,109 @@ body {
     border-radius: 14px;
     padding: 22px;
     box-shadow: var(--sombra-tarjeta);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .tarjeta:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-hover);
 }
 
 .tarjeta h2 {
-    margin-bottom: 14px;
+    position: relative;
+    display: block;
+    margin-bottom: 16px;
+    padding-bottom: 6px;
     text-align: center;
+    transition: transform 0.25s ease, letter-spacing 0.25s ease;
 }
 
+.tarjeta h2:hover {
+    transform: scale(1.03);
+    letter-spacing: 0.4px;
+}
+
+.tarjeta h2::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin: 6px auto 0;
+    border-radius: 999px;
+    background-color: currentColor;
+    opacity: 0.45;
+    transition: width 0.3s ease, opacity 0.3s ease;
+}
+
+.tarjeta:hover h2::after {
+    width: 82px;
+    opacity: 0.85;
+}
+
+/* EFECTOS EN TEXTOS Y LISTAS */
 ul, ol {
     padding-left: 22px;
     line-height: 1.85;
 }
 
+ul li, ol li {
+    border-radius: 6px;
+    padding: 2px 6px;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+ul li:hover, ol li:hover {
+    transform: translateX(6px);
+    background-color: rgba(128, 128, 128, 0.08);
+}
+
+/* EFECTOS EN IMÁGENES */
 .foto-receta {
     display: block;
     width: 100%;
     max-width: 400px;
     height: auto;
     margin: 0 auto;
-    border-radius: 10px;
-    transition: transform 0.3s ease;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .foto-receta:hover {
-    transform: scale(1.02);
+    transform: scale(1.035) rotate(0.5deg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
 }
 
+/* EFECTOS EN AUDIO, MAPA Y VIDEO */
 audio {
     display: block;
     width: 100%;
     max-width: 450px;
     margin: 0 auto;
+    border-radius: 999px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+audio:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.embed-contenedor {
+    display: flex;
+    justify-content: center;
+}
+
+.embed-contenedor iframe {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.embed-contenedor iframe:hover {
+    transform: scale(1.015);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
 }
 
 /* TÍTULOS CON BUEN CONTRASTE */
@@ -238,17 +309,6 @@ audio {
     color: var(--color-rojo);
 }
 
-/* MAPA Y VIDEO */
-.embed-contenedor {
-    display: flex;
-    justify-content: center;
-}
-
-.embed-contenedor iframe {
-    max-width: 100%;
-    border-radius: 10px;
-}
-
 /* NAVEGADOR DE RECETAS */
 .navegador-recetas {
     display: flex;
@@ -260,26 +320,34 @@ audio {
     background-color: var(--bg-recetas);
     border-top: 1px solid var(--borde-suave);
     text-align: center;
-    transition: background-color 0.35s ease;
+    transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .navegador-recetas h2 {
     width: 100%;
     color: var(--texto-recetas);
+    transition: transform 0.25s ease;
+}
+
+.navegador-recetas h2:hover {
+    transform: scale(1.02);
 }
 
 .navegador-recetas a {
     color: var(--texto-recetas);
     font-weight: bold;
     text-decoration: none;
-    padding: 6px 10px;
-    border-radius: 6px;
-    transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.22);
+    transition: transform 0.22s ease, color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .navegador-recetas a:hover {
     color: var(--color-rosa);
-    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.42);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
 }
 
 /* FOOTER */
@@ -298,25 +366,20 @@ audio {
     color: var(--texto-header);
     font-size: 28px;
     text-decoration: none;
-    transition: transform 0.25s ease, color 0.25s ease;
+    transition: transform 0.28s ease, color 0.28s ease;
 }
 
 .social-footer a:hover {
     color: var(--acento-hover);
-    transform: scale(1.15);
+    transform: translateY(-4px) scale(1.18);
+    animation: flotarSuave 1.2s ease-in-out infinite;
 }
 
 /* RESPETAR PREFERENCIA DE MENOS MOVIMIENTO */
 @media (prefers-reduced-motion: reduce) {
-    body,
-    .tarjeta,
-    .logo,
-    .foto-receta,
-    .nav-principal a,
-    .btn-tema,
-    .navegador-recetas a,
-    .social-footer a,
-    .navegador-recetas {
+    *,
+    *::before,
+    *::after {
         transition: none !important;
         animation: none !important;
     }
@@ -348,7 +411,7 @@ audio {
     }
 
     .nav-principal a,
-    .btn-tema {
+    .btn-modo-nocturno {
         font-size: 12px;
         padding: 6px 9px;
     }
