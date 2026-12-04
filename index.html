@@ -13,14 +13,21 @@
       <img src="https://img.magnific.com/vector-premium/diseno-logotipo-cocina-vectorial_810555-21.jpg" alt="Mi logo" class="logo">
       <h1>Omelette de jamón y queso</h1>
     </div>
-    <nav class="nav-principal">
-      <a href="contactos.html">Contactos</a>
-    </nav>
+
+    <div class="acciones-header">
+      <nav class="nav-principal" aria-label="Navegación principal">
+        <a href="contactos.html">Contactos</a>
+      </nav>
+      <button type="button" id="toggle-tema" class="btn-tema" aria-pressed="false" aria-label="Activar modo oscuro">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        <span>Modo oscuro</span>
+      </button>
+    </div>
   </header>
 
   <main class="contenedor-principal">
     <div class="grilla-receta">
-      <section class="tarjeta">
+      <section class="tarjeta animar-entrada">
         <h2 class="rosa">Ingredientes</h2>
         <ul>
           <li>Dos huevos</li>
@@ -30,7 +37,7 @@
         </ul>
       </section>
 
-      <section class="tarjeta">
+      <section class="tarjeta animar-entrada">
         <h2 class="azul">Preparación</h2>
         <ol>
           <li>Batir los huevos.</li>
@@ -43,12 +50,12 @@
       </section>
     </div>
 
-    <section class="tarjeta">
+    <section class="tarjeta animar-entrada">
       <h2 class="rosa">Foto de la receta</h2>
       <img src="https://i1.wp.com/www.elreporte.com.uy/wp-content/uploads/2016/10/omelete-477-1-800.jpg?fit=800%2C466&ssl=1" alt="Omelette de jamón y queso" class="foto-receta">
     </section>
 
-    <section class="tarjeta">
+    <section class="tarjeta animar-entrada">
       <h2 class="violeta">Audio</h2>
       <audio controls>
         <source src="https://sonidosmp3gratis.com/download.php?id=14097&sonido=guitarra+electrica+3" type="audio/mpeg">
@@ -56,14 +63,14 @@
       </audio>
     </section>
 
-    <section class="tarjeta">
+    <section class="tarjeta animar-entrada">
       <h2>Ubicación</h2>
       <div class="embed-contenedor">
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.245!2d-58.68!3d-34.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPuerto%20de%20Palos%20835!5e0!3m2!1ses!2sar!4v1700000000000" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación en Google Maps"></iframe>
       </div>
     </section>
 
-    <section class="tarjeta">
+    <section class="tarjeta animar-entrada">
       <h2 class="rojo">Video</h2>
       <div class="embed-contenedor">
         <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video de YouTube" allowfullscreen></iframe>
@@ -71,7 +78,7 @@
     </section>
   </main>
 
-  <nav class="navegador-recetas">
+  <nav class="navegador-recetas animar-entrada" aria-label="Otras recetas">
     <h2>Otras recetas que te pueden gustar</h2>
     <a href="https://www.paulinacocina.net" target="_blank" rel="noopener noreferrer">Paulina Cocina</a>
     <a href="https://www.recetasgratis.net" target="_blank" rel="noopener noreferrer">Recetas Gratis</a>
@@ -87,5 +94,31 @@
       <i class="fa-brands fa-whatsapp"></i>
     </a>
   </footer>
+
+  <script>
+    const botonTema = document.getElementById("toggle-tema");
+    const textoBoton = botonTema.querySelector("span");
+    const iconoBoton = botonTema.querySelector("i");
+
+    function aplicarModoOscuro(activar) {
+      document.body.classList.toggle("modo-oscuro", activar);
+      botonTema.setAttribute("aria-pressed", String(activar));
+      textoBoton.textContent = activar ? "Modo claro" : "Modo oscuro";
+      iconoBoton.className = activar ? "fa-solid fa-sun" : "fa-solid fa-moon";
+      localStorage.setItem("modoOscuro", activar ? "1" : "0");
+    }
+
+    const guardado = localStorage.getItem("modoOscuro");
+    const prefiereOscuro = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    if (guardado === "1" || (guardado === null && prefiereOscuro)) {
+      aplicarModoOscuro(true);
+    }
+
+    botonTema.addEventListener("click", () => {
+      const estaActivo = document.body.classList.contains("modo-oscuro");
+      aplicarModoOscuro(!estaActivo);
+    });
+  </script>
 </body>
 </html>
