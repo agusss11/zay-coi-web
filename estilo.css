@@ -17,37 +17,38 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    padding: 20px 30px;
+    gap: 12px;
+    padding: 14px 20px;
     background-color: #e8b6d2;
 }
 
 .marca {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 10px;
 }
 
 .logo {
-    width: 60px;
-    height: 60px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
     object-fit: cover;
     border-radius: 50%;
 }
 
 .encabezado h1 {
     color: white;
-    font-size: 28px;
+    font-size: 24px;
 }
 
 .nav-principal a {
     color: white;
     font-weight: bold;
     text-decoration: none;
-    padding: 8px 14px;
+    padding: 6px 12px;
     border-radius: 8px;
     background-color: rgba(255, 255, 255, 0.2);
+    white-space: nowrap;
 }
 
 .nav-principal a:hover {
@@ -182,16 +183,22 @@ audio {
 /* ADAPTACIÓN A CELULARES */
 @media screen and (max-width: 600px) {
     .encabezado {
-        flex-direction: column;
-        text-align: center;
+        padding: 12px 14px;
+        gap: 8px;
     }
 
-    .marca {
-        flex-direction: column;
+    .logo {
+        width: 34px;
+        height: 34px;
     }
 
     .encabezado h1 {
-        font-size: 22px;
+        font-size: 18px;
+    }
+
+    .nav-principal a {
+        font-size: 14px;
+        padding: 6px 10px;
     }
 
     .grilla-receta {
