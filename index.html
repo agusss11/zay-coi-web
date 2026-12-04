@@ -9,61 +9,83 @@
 </head>
 <body>
   <header class="encabezado">
-    <img src="https://img.magnific.com/vector-premium/diseno-logotipo-cocina-vectorial_810555-21.jpg" alt="Mi logo" class="logo">
-    <h1>Omelette de jamón y queso</h1>
-    <nav>
+    <div class="marca">
+      <img src="https://img.magnific.com/vector-premium/diseno-logotipo-cocina-vectorial_810555-21.jpg" alt="Mi logo" class="logo">
+      <h1>Omelette de jamón y queso</h1>
+    </div>
+    <nav class="nav-principal">
       <a href="contactos.html">Contactos</a>
     </nav>
   </header>
 
-  <main>
-    <h2 class="rosa">Ingredientes</h2>
-    <ul>
-      <li>Dos huevos</li>
-      <li>Jamón</li>
-      <li>Queso</li>
-      <li>Una pizca de sal</li>
-    </ul>
+  <main class="contenedor-principal">
+    <div class="grilla-receta">
+      <section class="tarjeta">
+        <h2 class="rosa">Ingredientes</h2>
+        <ul>
+          <li>Dos huevos</li>
+          <li>Jamón</li>
+          <li>Queso</li>
+          <li>Una pizca de sal</li>
+        </ul>
+      </section>
 
-    <img src="https://i1.wp.com/www.elreporte.com.uy/wp-content/uploads/2016/10/omelete-477-1-800.jpg?fit=800%2C466&ssl=1" alt="Omelette de jamón y queso" width="400">
+      <section class="tarjeta">
+        <h2 class="azul">Preparación</h2>
+        <ol>
+          <li>Batir los huevos.</li>
+          <li>Mezclarlos con el jamón y el queso.</li>
+          <li>Colocar la mezcla en una sartén.</li>
+          <li>Esperar a que se cocine.</li>
+          <li>Mover la sartén lentamente para despegar el omelette.</li>
+          <li>Servir y listo, ¡ya está el omelette!</li>
+        </ol>
+      </section>
+    </div>
 
-    <h2 class="azul">Preparación</h2>
-    <ol>
-      <li>Batir los huevos.</li>
-      <li>Mezclarlos con el jamón y el queso.</li>
-      <li>Colocar la mezcla en una sartén.</li>
-      <li>Esperar a que se cocine.</li>
-      <li>Mover la sartén lentamente para despegar el omelette.</li>
-      <li>Servir y listo, ¡ya está el omelette!</li>
-    </ol>
+    <section class="tarjeta">
+      <h2 class="rosa">Foto de la receta</h2>
+      <img src="https://i1.wp.com/www.elreporte.com.uy/wp-content/uploads/2016/10/omelete-477-1-800.jpg?fit=800%2C466&ssl=1" alt="Omelette de jamón y queso" class="foto-receta">
+    </section>
 
-    <h2 class="violeta">Audio</h2>
-    <audio controls>
-      <source src="https://sonidosmp3gratis.com/download.php?id=14097&sonido=guitarra+electrica+3" type="audio/mpeg">
-      Tu navegador no admite este audio.
-    </audio>
+    <section class="tarjeta">
+      <h2 class="violeta">Audio</h2>
+      <audio controls>
+        <source src="https://sonidosmp3gratis.com/download.php?id=14097&sonido=guitarra+electrica+3" type="audio/mpeg">
+        Tu navegador no admite este audio.
+      </audio>
+    </section>
 
-    <h2>Ubicación</h2>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.4128291805423!2d-58.722558321704135!3d-34.59372097563799!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcbde1f6f00d63%3A0xfab47f9ff0da9419!2sPuerto%20de%20Palos%20835%2C%20B1661%20Bella%20Vista%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1790528169209!5m2!1ses!2sar" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" title="Ubicación en Google Maps"></iframe>
+    <section class="tarjeta">
+      <h2>Ubicación</h2>
+      <div class="embed-contenedor">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.245!2d-58.68!3d-34.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sPuerto%20de%20Palos%20835!5e0!3m2!1ses!2sar!4v1700000000000" width="600" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación en Google Maps"></iframe>
+      </div>
+    </section>
 
-    <h2 class="rojo">Video</h2>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/71WoWvDba9E" title="Video de YouTube" allowfullscreen></iframe>
+    <section class="tarjeta">
+      <h2 class="rojo">Video</h2>
+      <div class="embed-contenedor">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video de YouTube" allowfullscreen></iframe>
+      </div>
+    </section>
   </main>
 
+  <nav class="navegador-recetas">
+    <h2>Otras recetas que te pueden gustar</h2>
+    <a href="https://www.paulinacocina.net" target="_blank" rel="noopener noreferrer">Paulina Cocina</a>
+    <a href="https://www.recetasgratis.net" target="_blank" rel="noopener noreferrer">Recetas Gratis</a>
+    <a href="https://www.cocinafacil.com.mx" target="_blank" rel="noopener noreferrer">Cocina Fácil</a>
+    <a href="https://www.directoalpaladar.com" target="_blank" rel="noopener noreferrer">Directo al Paladar</a>
+  </nav>
+
   <footer class="social-footer">
-    <a href="https://www.instagram.com/Zai_ff33/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
       <i class="fa-brands fa-instagram"></i>
     </a>
-    <a href="https://wa.me/5491176195950" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <a href="https://www.whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
       <i class="fa-brands fa-whatsapp"></i>
     </a>
-    <nav class="navegador-recetas">
-      <h2>Otras recetas que te pueden gustar</h2>
-      <a href="https://www.paulinacocina.net/" target="_blank" rel="noopener noreferrer">Paulina Cocina</a>
-      <a href="https://www.recetasgratis.net/" target="_blank" rel="noopener noreferrer">Recetas Gratis</a>
-      <a href="https://www.cocinafacil.com.mx/" target="_blank" rel="noopener noreferrer">Cocina Fácil</a>
-      <a href="https://www.directoalpaladar.com/" target="_blank" rel="noopener noreferrer">Directo al Paladar</a>
-    </nav>
   </footer>
 </body>
 </html>
