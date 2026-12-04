@@ -112,7 +112,7 @@ body {
     color: var(--texto-header);
     font-size: 21px;
     font-weight: 700;
-    transition: transform 0.25s ease, letter-spacing 0.25s ease, color 0.35s ease;
+    transition: transform 0.25s ease, letter-spacing 0.25s ease, color 0.25s ease;
 }
 
 .encabezado h1:hover {
@@ -142,7 +142,7 @@ body {
     background-color: rgba(255, 255, 255, 0.16);
     cursor: pointer;
     white-space: nowrap;
-    transition: transform 0.22s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.22s ease, background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
 }
 
 .nav-principal a:hover,
@@ -201,7 +201,7 @@ body {
     margin-bottom: 16px;
     padding-bottom: 6px;
     text-align: center;
-    transition: transform 0.25s ease, letter-spacing 0.25s ease;
+    transition: transform 0.25s ease, letter-spacing 0.25s ease, color 0.25s ease;
 }
 
 .tarjeta h2:hover {
@@ -241,6 +241,21 @@ ul li, ol li {
 ul li:hover, ol li:hover {
     transform: translateX(6px);
     background-color: rgba(128, 128, 128, 0.08);
+}
+
+/* TEXTO QUE CAMBIA A VIOLETA AL TOCARLO */
+:is(
+    .encabezado h1,
+    .tarjeta h2,
+    .tarjeta p,
+    .tarjeta li,
+    .navegador-recetas h2,
+    .navegador-recetas a,
+    .nav-principal a,
+    .btn-modo-nocturno,
+    .social-footer a
+):is(:hover, :active, :focus-visible) {
+    color: var(--color-violeta);
 }
 
 /* EFECTOS EN IMÁGENES */
@@ -326,7 +341,7 @@ audio:hover {
 .navegador-recetas h2 {
     width: 100%;
     color: var(--texto-recetas);
-    transition: transform 0.25s ease;
+    transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .navegador-recetas h2:hover {
@@ -344,7 +359,6 @@ audio:hover {
 }
 
 .navegador-recetas a:hover {
-    color: var(--color-rosa);
     background-color: rgba(255, 255, 255, 0.42);
     transform: translateY(-3px);
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
@@ -370,7 +384,6 @@ audio:hover {
 }
 
 .social-footer a:hover {
-    color: var(--acento-hover);
     transform: translateY(-4px) scale(1.18);
     animation: flotarSuave 1.2s ease-in-out infinite;
 }
