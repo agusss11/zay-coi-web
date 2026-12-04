@@ -14,7 +14,26 @@
     --color-rojo: #b71c1c;
     --acento-hover: #8e44ad;
 }
+.btn-modo-nocturno {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(0, 0, 0, 0.18);
+    color: var(--texto-header, #ffffff);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.25s ease;
+}
 
+.btn-modo-nocturno:hover {
+    transform: translateY(-2px);
+    background-color: rgba(0, 0, 0, 0.3);
+}
 body.modo-oscuro {
     --bg-pagina: #121417;
     --bg-tarjeta: #1c2026;
