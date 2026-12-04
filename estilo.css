@@ -1,0 +1,169 @@
+
+```css
+*{
+    .navegador-recetas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px;
+    background-color: #f5d6c6;
+    text-align: center;
+}
+
+.navegador-recetas h2 {
+    width: 100%;
+    color: #5c3020;
+}
+
+.navegador-recetas a {
+    color: #5c3020;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navegador-recetas a:hover {
+    color: #e754a6;
+}
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fff5f8;
+}
+
+
+.encabezado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 30px;
+    background-color: #e8b6d2;
+    text-align: center;
+}
+
+.encabezado h1 {
+    color: white;
+    font-size: 30px;
+}
+
+/* CONTENIDO PRINCIPAL */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    text-align: center;
+}
+
+ul, ol {
+    text-align: left;
+    line-height: 1.8;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* TÍTULOS */
+.rosa {
+    color: #e754a6;
+}
+
+.azul {
+    color: #2874a6;
+}
+
+.violeta {
+    color: #8e44ad;
+}
+
+.rojo {
+    color: #c0392b;
+}
+
+/* MAPA Y VIDEO */
+iframe {
+    max-width: 100%;
+}
+
+/* NAVEGADOR DE RECETAS */
+.navegador-recetas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 25px;
+    background-color: #f5d6c6;
+    text-align: center;
+}
+
+.navegador-recetas h2 {
+    width: 100%;
+    color: #5c3020;
+}
+
+.navegador-recetas a {
+    color: #5c3020;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navegador-recetas a:hover {
+    color: #e754a6;
+}
+
+/* FOOTER */
+.social-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 25px;
+    background-color: #e8b6d2;
+}
+
+.social-footer a {
+    color: white;
+    font-size: 30px;
+    text-decoration: none;
+}
+
+/* EFECTO AL PASAR EL MOUSE */
+.social-footer a:hover {
+    color: #8e44ad;
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media screen and (max-width: 600px) {
+
+    .encabezado {
+        flex-direction: column;
+    }
+
+    .encabezado h1 {
+        font-size: 23px;
+    }
+
+    .social-footer {
+        flex-direction: column;
+    }
+
+    .navegador-recetas {
+        flex-direction: column;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+```
